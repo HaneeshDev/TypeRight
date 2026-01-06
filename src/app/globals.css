@@ -1,26 +1,68 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Default Theme: Cyberpunk/Neon Dark */
+  --background: #050510;
+  --foreground: #f0f0f5;
+  --primary: #00f0ff;
+  --secondary: #bd00ff;
+  --accent: #ff0055;
+  --muted: #1a1a2e;
+  --muted-foreground: #8888aa;
+  --border: #2a2a40;
+  --input: #2a2a40;
+}
+
+[data-theme='zen'] {
+  --background: #fafafa;
+  --foreground: #18181b;
+  --primary: #2563eb; /* Blue */
+  --secondary: #9333ea; /* Purple */
+  --accent: #db2777; /* Pink */
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+}
+
+[data-theme='terminal'] {
+  --background: #0c0c0c;
+  --foreground: #cccccc;
+  --primary: #4af626; /* Matrix Green */
+  --secondary: #22c55e;
+  --accent: #eab308; /* Yellow/Amber warning */
+  --muted: #1a1a1a;
+  --muted-foreground: #666666;
+  --border: #333333;
+  --input: #333333;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-border: var(--border);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
